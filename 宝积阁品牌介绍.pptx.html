@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>宝积阁 Ratnakuta Pavilion</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Noto Serif SC', 'Microsoft YaHei', serif; background: #0D2818; color: #F5F5DC; }
+    
+    .ppt-slide {
+      width: 1280px;
+      height: 720px;
+      position: relative;
+      overflow: hidden;
+      page-break-after: always;
+    }
+    
+    /* 封面页 */
+    .slide-cover {
+      background: linear-gradient(135deg, #0D2818 0%, #05140A 50%, #0a1f12 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+    
+    .slide-cover::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: radial-gradient(ellipse at 30% 20%, rgba(201, 162, 39, 0.08) 0%, transparent 50%),
+                  radial-gradient(ellipse at 70% 80%, rgba(45, 106, 79, 0.1) 0%, transparent 50%);
+    }
+    
+    .brand-name {
+      font-size: 120px;
+      font-weight: 700;
+      background: linear-gradient(135deg, #C9A227 0%, #D4AF37 50%, #C9A227 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      letter-spacing: 20px;
+      margin-bottom: 20px;
+      position: relative;
+      z-index: 1;
+    }
+    
+    .brand-en {
+      font-size: 24px;
+      color: #C9A227;
+      letter-spacing: 8px;
+      margin-bottom: 40px;
+      position: relative;
+      z-index: 1;
+    }
+    
+    .tagline {
+      font-size: 28px;
+      color: #8FBC8F;
+      letter-spacing: 6px;
+      position: relative;
+      z-index: 1;
+    }
+    
+    .tagline::before,
+    .tagline::after {
+      content: '——';
+      margin: 0 20px;
+      color: #C9A227;
+      opacity: 0.5;
+    }
+    
+    .subtitle {
+      font-size: 20px;
+      color: #8FBC8F;
+      margin-top: 30px;
+      position: relative;
+      z-index: 1;
+    }
+    
+    /* 内容页通用 */
+    .slide-content {
+      background: linear-gradient(180deg, #05140A 0%, #0D2818 50%, #0a1f12 100%);
+      padding: 60px 80px;
+    }
+    
+    .section-title {
+      font-size: 18px;
+      color: #C9A227;
+      letter-spacing: 6px;
+      margin-bottom: 20px;
+    }
+    
+    .main-title {
+      font-size: 56px;
+      font-weight: 700;
+      color: #F5F5DC;
+      margin-bottom: 40px;
+    }
+    
+    .main-title span {
+      color: #C9A227;
+    }
+    
+    /* 品牌故事页 */
+    .story-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+    }
+    
+    .story-text {
+      font-size: 20px;
+      line-height: 2;
+      color: #8FBC8F;
+    }
+    
+    .story-text p {
+      margin-bottom: 20px;
+    }
+    
+    .story-image {
+      width: 100%;
+      height: 400px;
+      object-fit: cover;
+      border-radius: 8px;
+      border: 1px solid rgba(201, 162, 39, 0.3);
+    }
+    
+    .stats-row {
+      display: flex;
+      gap: 60px;
+      margin-top: 40px;
+    }
+    
+    .stat-item {
+      text-align: center;
+    }
+    
+    .stat-value {
+      font-size: 48px;
+      font-weight: 700;
+      color: #C9A227;
+    }
+    
+    .stat-label {
+      font-size: 16px;
+      color: #8FBC8F;
+      margin-top: 8px;
+    }
+    
+    /* 五行香丹页 */
+    .beads-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 20px;
+      margin-top: 30px;
+    }
+    
+    .bead-card {
+      background: rgba(26, 61, 46, 0.4);
+      border: 1px solid rgba(201, 162, 39, 0.2);
+      border-radius: 12px;
+      padding: 20px;
+      text-align: center;
+    }
+    
+    .bead-image {
+      width: 100%;
+      height: 150px;
+      object-fit: contain;
+      margin-bottom: 15px;
+    }
+    
+    .beast-name {
+      font-size: 14px;
+      color: #C9A227;
+      margin-bottom: 5px;
+    }
+    
+    .bead-name {
+      font-size: 24px;
+      font-weight: 700;
+      color: #F5F5DC;
+      margin-bottom: 10px;
+    }
+    
+    .bead-desc {
+      font-size: 14px;
+      color: #8FBC8F;
+      line-height: 1.6;
+    }
+    
+    .bead-suitable {
+      font-size: 12px;
+      color: rgba(143, 188, 143, 0.7);
+      margin-top: 10px;
+    }
+    
+    /* 臻品展示页 */
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+      margin-top: 30px;
+    }
+    
+    .product-card {
+      background: rgba(26, 61, 46, 0.4);
+      border: 1px solid rgba(201, 162, 39, 0.2);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    
+    .product-image {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+    }
+    
+    .product-info {
+      padding: 15px;
+    }
+    
+    .category-tag {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 12px;
+      margin-bottom: 8px;
+    }
+    
+    .tag-zen { background: rgba(44, 62, 80, 0.8); color: #F5F5DC; }
+    .tag-elegant { background: rgba(139, 115, 85, 0.8); color: #F5F5DC; }
+    .tag-minimal { background: rgba(201, 162, 39, 0.8); color: #0D2818; }
+    
+    .product-name {
+      font-size: 18px;
+      font-weight: 600;
+      color: #F5F5DC;
+      margin-bottom: 8px;
+    }
+    
+    .product-desc {
+      font-size: 13px;
+      color: #8FBC8F;
+      line-height: 1.5;
+    }
+    
+    /* 品鉴指南页 */
+    .tasting-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 40px;
+      margin-top: 40px;
+    }
+    
+    .tasting-card {
+      background: rgba(26, 61, 46, 0.4);
+      border: 1px solid rgba(201, 162, 39, 0.2);
+      border-radius: 16px;
+      padding: 40px;
+      text-align: center;
+    }
+    
+    .tasting-icon {
+      width: 80px;
+      height: 80px;
+      background: rgba(201, 162, 39, 0.1);
+      border: 2px solid rgba(201, 162, 39, 0.3);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 25px;
+      font-size: 36px;
+    }
+    
+    .tasting-title {
+      font-size: 28px;
+      font-weight: 700;
+      color: #C9A227;
+      margin-bottom: 15px;
+    }
+    
+    .tasting-desc {
+      font-size: 18px;
+      color: #8FBC8F;
+      line-height: 1.8;
+      margin-bottom: 20px;
+    }
+    
+    .tasting-notes {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+    }
+    
+    .note-tag {
+      padding: 6px 16px;
+      background: rgba(201, 162, 39, 0.1);
+      border: 1px solid rgba(201, 162, 39, 0.3);
+      border-radius: 20px;
+      font-size: 14px;
+      color: #C9A227;
+    }
+    
+    /* 联系页 */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      margin-top: 40px;
+    }
+    
+    .contact-info h3 {
+      font-size: 32px;
+      color: #F5F5DC;
+      margin-bottom: 30px;
+    }
+    
+    .contact-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 15px;
+      margin-bottom: 25px;
+    }
+    
+    .contact-icon {
+      width: 24px;
+      height: 24px;
+      color: #C9A227;
+      flex-shrink: 0;
+    }
+    
+    .contact-text {
+      font-size: 18px;
+      color: #8FBC8F;
+      line-height: 1.6;
+    }
+    
+    .qr-section {
+      text-align: center;
+    }
+    
+    .qr-placeholder {
+      width: 250px;
+      height: 250px;
+      background: rgba(201, 162, 39, 0.1);
+      border: 2px dashed rgba(201, 162, 39, 0.3);
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 20px;
+    }
+    
+    .qr-text {
+      font-size: 16px;
+      color: #8FBC8F;
+    }
+    
+    /* 结束页 */
+    .slide-end {
+      background: linear-gradient(135deg, #0D2818 0%, #05140A 50%, #0a1f12 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+    
+    .slide-end::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: radial-gradient(ellipse at 50% 50%, rgba(201, 162, 39, 0.1) 0%, transparent 60%);
+    }
+    
+    .end-title {
+      font-size: 72px;
+      font-weight: 700;
+      background: linear-gradient(135deg, #C9A227 0%, #D4AF37 50%, #C9A227 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      letter-spacing: 15px;
+      margin-bottom: 30px;
+      position: relative;
+      z-index: 1;
+    }
+    
+    .end-tagline {
+      font-size: 32px;
+      color: #8FBC8F;
+      letter-spacing: 8px;
+      position: relative;
+      z-index: 1;
+    }
+    
+    .end-slogan {
+      font-size: 24px;
+      color: #C9A227;
+      margin-top: 40px;
+      position: relative;
+      z-index: 1;
+    }
+    
+    .copyright {
+      position: absolute;
+      bottom: 40px;
+      font-size: 14px;
+      color: rgba(143, 188, 143, 0.5);
+      z-index: 1;
+    }
+  </style>
+</head>
+<body>
+
+<!-- 封面页 -->
+<div class="ppt-slide slide-cover">
+  <div class="brand-name">宝积阁</div>
+  <div class="brand-en">RATNAKUTA PAVILION</div>
+  <div class="tagline">一生万物 · 以香合道</div>
+  <div class="subtitle">东方顶级合香宗主品牌</div>
+</div>
+
+<!-- 品牌故事页 -->
+<div class="ppt-slide slide-content">
+  <div class="section-title">品牌故事</div>
+  <div class="main-title">根植东方香道<span>正统文脉</span></div>
+  <div class="story-grid">
+    <div class="story-text">
+      <p>宝积阁（Ratnakuta Pavilion）取义《大宝积经》"万宝集聚，功德圆满"之核心理念，坚守"一生万物，以香合道"的品牌哲学。</p>
+      <p>品牌以古方匠心为根基，融阴阳辩证之智，打造幻海高端定制、恒藏功效养生、观心圈层社交三大核心子品牌矩阵。</p>
+      <p>贯通传统香道技艺、东方美学审美与当代高端生活方式，以正统合香重塑东方香品的文化高度与价值内核。</p>
+      <div class="stats-row">
+        <div class="stat-item">
+          <div class="stat-value">20+</div>
+          <div class="stat-label">年传承</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-value">100+</div>
+          <div class="stat-label">古方配伍</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-value">5000+</div>
+          <div class="stat-label">香友信赖</div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <img src="images/帝墨凝珠1.jpg" alt="品牌故事" class="story-image">
+    </div>
+  </div>
+</div>
+
+<!-- 五行香丹页 -->
+<div class="ppt-slide slide-content">
+  <div class="section-title">东方神兽</div>
+  <div class="main-title">五行香丹<span>守护系列</span></div>
+  <p style="font-size: 18px; color: #8FBC8F; margin-bottom: 30px;">循五行相生之理，以五色合香对应金木水火土，承载调和运势、养生护身之愿</p>
+  <div class="beads-grid">
+    <div class="bead-card">
+      <img src="images/苍灵丹实图.jpg" alt="苍灵丹" class="bead-image">
+      <div class="beast-name">东方青龙</div>
+      <div class="bead-name">苍灵丹</div>
+      <div class="bead-desc">疏肝解郁<br>适配春季养肝</div>
+      <div class="bead-suitable">属虎、属兔、属龙者尤佳</div>
+    </div>
+    <div class="bead-card">
+      <img src="images/礼耀丹实图.jpg" alt="礼曜丹" class="bead-image">
+      <div class="beast-name">南方朱雀</div>
+      <div class="bead-name">礼曜丹</div>
+      <div class="bead-desc">开窍醒神<br>契合夏季养心</div>
+      <div class="bead-suitable">属蛇、属马、属羊者尤佳</div>
+    </div>
+    <div class="bead-card">
+      <img src="images/坤厚丹实图.jpg" alt="坤厚丹" class="bead-image">
+      <div class="beast-name">中央麒麟</div>
+      <div class="bead-name">坤厚丹</div>
+      <div class="bead-desc">温中散寒<br>四季固本培元</div>
+      <div class="bead-suitable">属龙、属羊、属狗、属牛者尤佳</div>
+    </div>
+    <div class="bead-card">
+      <img src="images/素尚丹实图.jpg" alt="素商丹" class="bead-image">
+      <div class="beast-name">西方白虎</div>
+      <div class="bead-name">素商丹</div>
+      <div class="bead-desc">滋阴润燥<br>贴合秋季养生</div>
+      <div class="bead-suitable">属猴、属鸡、属狗者尤佳</div>
+    </div>
+    <div class="bead-card">
+      <img src="images/凝墨丹实图.jpg" alt="凝墨丹" class="bead-image">
+      <div class="beast-name">北方玄武</div>
+      <div class="bead-name">凝墨丹</div>
+      <div class="bead-desc">补肾纳气<br>适配冬季藏精</div>
+      <div class="bead-suitable">属猪、属鼠、属牛者尤佳</div>
+    </div>
+  </div>
+</div>
+
+<!-- 臻品展示页1 -->
+<div class="ppt-slide slide-content">
+  <div class="section-title">臻品展示</div>
+  <div class="main-title">合香珠系列<span>臻品典藏</span></div>
+  <div class="products-grid">
+    <div class="product-card">
+      <img src="images/百八礼耀禅珠1.jpg" alt="百八礼耀禅珠" class="product-image">
+      <div class="product-info">
+        <span class="category-tag tag-zen">禅意</span>
+        <div class="product-name">百八礼耀禅珠</div>
+        <div class="product-desc">取佛教百八念珠之仪，以沉韵合香承载断除百八烦恼的禅意</div>
+      </div>
+    </div>
+    <div class="product-card">
+      <img src="images/赤银清欢1.jpg" alt="赤银清欢" class="product-image">
+      <div class="product-info">
+        <span class="category-tag tag-elegant">雅致</span>
+        <div class="product-name">赤银清欢</div>
+        <div class="product-desc">承苏轼人间有味是清欢之境，暖朱香珠缀以银饰</div>
+      </div>
+    </div>
+    <div class="product-card">
+      <img src="images/帝墨凝珠1.jpg" alt="帝墨凝珠" class="product-image">
+      <div class="product-info">
+        <span class="category-tag tag-elegant">雅致</span>
+        <div class="product-name">帝墨凝珠</div>
+        <div class="product-desc">以浓墨般沉厚香韵为骨，藏尊贵沉稳之气度</div>
+      </div>
+    </div>
+    <div class="product-card">
+      <img src="images/海韵香尘1.jpg" alt="海韵香尘" class="product-image">
+      <div class="product-info">
+        <span class="category-tag tag-elegant">雅致</span>
+        <div class="product-name">海韵香尘</div>
+        <div class="product-desc">取碧海清灵之意，清透蓝调珠体配开阔香韵</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 臻品展示页2 -->
+<div class="ppt-slide slide-content">
+  <div class="section-title">臻品展示</div>
+  <div class="main-title">合香珠系列<span>臻品典藏</span></div>
+  <div class="products-grid">
+    <div class="product-card">
+      <img src="images/坤厚镇邪1.jpg" alt="坤厚镇邪" class="product-image">
+      <div class="product-info">
+        <span class="category-tag tag-zen">禅意</span>
+        <div class="product-name">坤厚镇邪</div>
+        <div class="product-desc">承坤厚载物的大地力量，承载镇宅安身之愿</div>
+      </div>
+    </div>
+    <div class="product-card">
+      <img src="images/莓香蕴坤1.jpg" alt="莓香蕴坤" class="product-image">
+      <div class="product-info">
+        <span class="category-tag tag-elegant">雅致</span>
+        <div class="product-name">莓香蕴坤</div>
+        <div class="product-desc">以清甜莓果为香韵基底，藏女性温婉滋养之态</div>
+      </div>
+    </div>
+    <div class="product-card">
+      <img src="images/墨韵守护1.jpg" alt="墨韵守护" class="product-image">
+      <div class="product-info">
+        <span class="category-tag tag-minimal">极简</span>
+        <div class="product-name">墨韵守护</div>
+        <div class="product-desc">以墨色沉韵为韵，藏温柔守护之意</div>
+      </div>
+    </div>
+    <div class="product-card">
+      <img src="images/墨朱清和1.jpg" alt="墨朱清和" class="product-image">
+      <div class="product-info">
+        <span class="category-tag tag-minimal">极简</span>
+        <div class="product-name">墨朱清和</div>
+        <div class="product-desc">取墨色天地与朱红暖意相融之态，香韵清和温润</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 臻品展示页3 -->
+<div class="ppt-slide slide-content">
+  <div class="section-title">臻品展示</div>
+  <div class="main-title">合香珠系列<span>臻品典藏</span></div>
+  <div class="products-grid">
+    <div class="product-card">
+      <img src="images/五行开运1.jpg" alt="五行开运" class="product-image">
+      <div class="product-info">
+        <span class="category-tag tag-zen">禅意</span>
+        <div class="product-name">五行开运</div>
+        <div class="product-desc">循传统五行相生之理，以五色合香对应金木水火土</div>
+      </div>
+    </div>
+    <div class="product-card">
+      <img src="images/香银观心1.jpg" alt="香银观心" class="product-image">
+      <div class="product-info">
+        <span class="category-tag tag-zen">禅意</span>
+        <div class="product-name">香银观心</div>
+        <div class="product-desc">以合香配银饰为形，取观照内心、自省澄明之禅意</div>
+      </div>
+    </div>
+    <div class="product-card">
+      <img src="images/香云守心1.jpg" alt="香云守心" class="product-image">
+      <div class="product-info">
+        <span class="category-tag tag-zen">禅意</span>
+        <div class="product-name">香云守心</div>
+        <div class="product-desc">以香韵如云、萦绕不散为喻，藏坚守本心之境</div>
+      </div>
+    </div>
+    <div class="product-card">
+      <img src="images/星墨相濡1.jpg" alt="星墨相濡" class="product-image">
+      <div class="product-info">
+        <span class="category-tag tag-elegant">雅致</span>
+        <div class="product-name">星墨相濡</div>
+        <div class="product-desc">以星点墨色为饰，取相濡以沫、心意相通之美意</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 臻品展示页4 -->
+<div class="ppt-slide slide-content">
+  <div class="section-title">臻品展示</div>
+  <div class="main-title">合香珠系列<span>臻品典藏</span></div>
+  <div class="products-grid">
+    <div class="product-card">
+      <img src="images/一线静尘1.jpg" alt="一线静尘" class="product-image">
+      <div class="product-info">
+        <span class="category-tag tag-minimal">极简</span>
+        <div class="product-name">一线静尘</div>
+        <div class="product-desc">以一线穿珠为极简形制，取隔绝喧嚣、静尘安心之意</div>
+      </div>
+    </div>
+    <div class="product-card">
+      <img src="images/樱墨银华1.jpg" alt="樱墨银华" class="product-image">
+      <div class="product-info">
+        <span class="category-tag tag-elegant">雅致</span>
+        <div class="product-name">樱墨银华</div>
+        <div class="product-desc">融樱花柔润、墨色沉韵、银饰光华于一体</div>
+      </div>
+    </div>
+    <div class="product-card">
+      <img src="images/樱香云栖1.jpg" alt="樱香云栖" class="product-image">
+      <div class="product-info">
+        <span class="category-tag tag-elegant">雅致</span>
+        <div class="product-name">樱香云栖</div>
+        <div class="product-desc">以樱花清甜香韵为引，取如云栖居、自在闲适之境</div>
+      </div>
+    </div>
+    <div class="product-card">
+      <img src="images/朱墨凝香1.jpg" alt="朱墨凝香" class="product-image">
+      <div class="product-info">
+        <span class="category-tag tag-elegant">雅致</span>
+        <div class="product-name">朱墨凝香</div>
+        <div class="product-desc">以朱红与墨色撞色为形，凝合香之醇厚绵长</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 品鉴指南页 -->
+<div class="ppt-slide slide-content">
+  <div class="section-title">品鉴指南</div>
+  <div class="main-title">合香品鉴<span>五感体验</span></div>
+  <p style="font-size: 18px; color: #8FBC8F; margin-bottom: 30px;">以眼观色、以鼻闻香、以手触质、以心悟道，感受东方合香的层次与深度</p>
+  <div class="tasting-grid">
+    <div class="tasting-card">
+      <div class="tasting-icon">👁</div>
+      <div class="tasting-title">观色</div>
+      <div class="tasting-desc">珠体圆润饱满，色泽自然沉稳，纹理细腻有致</div>
+      <div class="tasting-notes">
+        <span class="note-tag">色泽沉稳</span>
+        <span class="note-tag">纹理自然</span>
+        <span class="note-tag">珠圆玉润</span>
+      </div>
+    </div>
+    <div class="tasting-card">
+      <div class="tasting-icon">👃</div>
+      <div class="tasting-title">闻香</div>
+      <div class="tasting-desc">初闻清雅，中调醇厚，尾韵绵长，层次丰富</div>
+      <div class="tasting-notes">
+        <span class="note-tag">前调清雅</span>
+        <span class="note-tag">中调醇厚</span>
+        <span class="note-tag">尾韵绵长</span>
+      </div>
+    </div>
+    <div class="tasting-card">
+      <div class="tasting-icon">✨</div>
+      <div class="tasting-title">悟道</div>
+      <div class="tasting-desc">以香为媒，观照内心，达到身心合一之境</div>
+      <div class="tasting-notes">
+        <span class="note-tag">静心凝神</span>
+        <span class="note-tag">修身养性</span>
+        <span class="note-tag">以香合道</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 香韵轮盘页 -->
+<div class="ppt-slide slide-content">
+  <div class="section-title">香韵轮盘</div>
+  <div class="main-title">东方合香<span>香韵层次</span></div>
+  <p style="font-size: 18px; color: #8FBC8F; margin-bottom: 40px;">融合草本、木质、花香、药香等多重元素</p>
+  <div style="display: flex; flex-direction: column; gap: 25px; max-width: 800px; margin: 0 auto;">
+    <div>
+      <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+        <span style="color: #F5F5DC; font-size: 18px;">沉香</span>
+        <span style="color: #C9A227; font-size: 18px;">95%</span>
+      </div>
+      <div style="height: 12px; background: rgba(201, 162, 39, 0.2); border-radius: 6px; overflow: hidden;">
+        <div style="width: 95%; height: 100%; background: linear-gradient(90deg, #2c3e50, #3d566e); border-radius: 6px;"></div>
+      </div>
+    </div>
+    <div>
+      <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+        <span style="color: #F5F5DC; font-size: 18px;">檀香</span>
+        <span style="color: #C9A227; font-size: 18px;">90%</span>
+      </div>
+      <div style="height: 12px; background: rgba(201, 162, 39, 0.2); border-radius: 6px; overflow: hidden;">
+        <div style="width: 90%; height: 100%; background: linear-gradient(90deg, #8b7355, #a68b6a); border-radius: 6px;"></div>
+      </div>
+    </div>
+    <div>
+      <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+        <span style="color: #F5F5DC; font-size: 18px;">乳香</span>
+        <span style="color: #C9A227; font-size: 18px;">75%</span>
+      </div>
+      <div style="height: 12px; background: rgba(201, 162, 39, 0.2); border-radius: 6px; overflow: hidden;">
+        <div style="width: 75%; height: 100%; background: linear-gradient(90deg, #d4af37, #e5c048); border-radius: 6px;"></div>
+      </div>
+    </div>
+    <div>
+      <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+        <span style="color: #F5F5DC; font-size: 18px;">草本</span>
+        <span style="color: #C9A227; font-size: 18px;">70%</span>
+      </div>
+      <div style="height: 12px; background: rgba(201, 162, 39, 0.2); border-radius: 6px; overflow: hidden;">
+        <div style="width: 70%; height: 100%; background: linear-gradient(90deg, #5d7a5d, #7a9a7a); border-radius: 6px;"></div>
+      </div>
+    </div>
+    <div>
+      <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+        <span style="color: #F5F5DC; font-size: 18px;">药香</span>
+        <span style="color: #C9A227; font-size: 18px;">65%</span>
+      </div>
+      <div style="height: 12px; background: rgba(201, 162, 39, 0.2); border-radius: 6px; overflow: hidden;">
+        <div style="width: 65%; height: 100%; background: linear-gradient(90deg, #6b4c3a, #8b6c5a); border-radius: 6px;"></div>
+      </div>
+    </div>
+  </div>
+  <div style="display: flex; flex-wrap: wrap; gap: 15px; justify-content: center; margin-top: 50px;">
+    <span style="padding: 10px 24px; background: rgba(201, 162, 39, 0.1); border: 1px solid rgba(201, 162, 39, 0.3); border-radius: 25px; color: #C9A227; font-size: 16px;">沉香</span>
+    <span style="padding: 10px 24px; background: rgba(201, 162, 39, 0.1); border: 1px solid rgba(201, 162, 39, 0.3); border-radius: 25px; color: #C9A227; font-size: 16px;">檀香</span>
+    <span style="padding: 10px 24px; background: rgba(201, 162, 39, 0.1); border: 1px solid rgba(201, 162, 39, 0.3); border-radius: 25px; color: #C9A227; font-size: 16px;">乳香</span>
+    <span style="padding: 10px 24px; background: rgba(201, 162, 39, 0.1); border: 1px solid rgba(201, 162, 39, 0.3); border-radius: 25px; color: #C9A227; font-size: 16px;">丁香</span>
+    <span style="padding: 10px 24px; background: rgba(201, 162, 39, 0.1); border: 1px solid rgba(201, 162, 39, 0.3); border-radius: 25px; color: #C9A227; font-size: 16px;">甘松</span>
+    <span style="padding: 10px 24px; background: rgba(201, 162, 39, 0.1); border: 1px solid rgba(201, 162, 39, 0.3); border-radius: 25px; color: #C9A227; font-size: 16px;">玄参</span>
+    <span style="padding: 10px 24px; background: rgba(201, 162, 39, 0.1); border: 1px solid rgba(201, 162, 39, 0.3); border-radius: 25px; color: #C9A227; font-size: 16px;">麝香</span>
+    <span style="padding: 10px 24px; background: rgba(201, 162, 39, 0.1); border: 1px solid rgba(201, 162, 39, 0.3); border-radius: 25px; color: #C9A227; font-size: 16px;">龙脑</span>
+  </div>
+</div>
+
+<!-- 联系我们页 -->
+<div class="ppt-slide slide-content">
+  <div class="section-title">联系我们</div>
+  <div class="main-title">期待与您<span>以香会友</span></div>
+  <div class="contact-grid">
+    <div class="contact-info">
+      <h3>宝积阁 Ratnakuta Pavilion</h3>
+      <div class="contact-item">
+        <svg class="contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/>
+          <circle cx="12" cy="10" r="3"/>
+        </svg>
+        <div class="contact-text">中国 · 东方香道文化中心</div>
+      </div>
+      <div class="contact-item">
+        <svg class="contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/>
+        </svg>
+        <div class="contact-text">+86 400-888-8888</div>
+      </div>
+      <div class="contact-item">
+        <svg class="contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+          <polyline points="22,6 12,13 2,6"/>
+        </svg>
+        <div class="contact-text">contact@ratnakuta.com</div>
+      </div>
+    </div>
+    <div class="qr-section">
+      <div class="qr-placeholder">
+        <span style="color: #C9A227; font-size: 18px;">扫码关注公众号</span>
+      </div>
+      <div class="qr-text">获取更多香道资讯与产品信息</div>
+    </div>
+  </div>
+</div>
+
+<!-- 结束页 -->
+<div class="ppt-slide slide-end">
+  <div class="end-title">宝积阁</div>
+  <div class="end-tagline">一生万物 · 以香合道</div>
+  <div class="end-slogan">万宝集聚 · 功德圆满</div>
+  <div class="copyright">2026 宝积阁 Ratnakuta Pavilion. 保留所有权利。</div>
+</div>
+
+</body>
+</html>
